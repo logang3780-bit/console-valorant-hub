@@ -1,0 +1,17 @@
+<a class="match-row" href="{% url 'league:match_detail' match.pk %}">
+  <div class="match-time">{{ match.date|date:"M j, g:i A" }}</div>
+
+  <div class="match-team">
+    {% if match.team1.logo %}<img src="{{ match.team1.logo.url }}" alt="">{% endif %}
+    <span>{{ match.team1.name }}</span>
+  </div>
+
+  <div class="match-score">
+    {% if match.status == "upcoming" %}vs{% else %}{{ match.team1_score }} : {{ match.team2_score }}{% endif %}
+  </div>
+
+  <div class="match-team right">
+    <span>{{ match.team2.name }}</span>
+    {% if match.team2.logo %}<img src="{{ match.team2.logo.url }}" alt="">{% endif %}
+  </div>
+</a>

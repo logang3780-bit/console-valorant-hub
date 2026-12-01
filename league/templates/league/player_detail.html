@@ -1,0 +1,100 @@
+{% extends "league/base.html" %}
+
+{% block title %}{{ player.ign }}{% endblock %}
+
+{% block content %}
+  <div class="player-header">
+    <h1>{{ player.ign }}</h1>
+    {% if player.role %}<div class="muted">{{ player.get_role_display }}</div>{% endif %}
+    <div class="chips">
+      {% for spot in spots %}
+        <a class="chip" href="{% url 'league:team_detail' spot.team.pk %}">
+          {{ spot.team.name }} <span class="muted">· {{ spot.team.event.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <h2 class="section-title">Career stats</h2>
+  {% if career.maps %}
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-value">{{ career.maps }}</div><div class="stat-label">Maps</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.acs|floatformat:0|default:"–" }}</div><div class="stat-label">ACS</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.kd|floatformat:2 }}</div><div class="stat-label">K/D</div></div>
+      <div class="stat-card"><div class="stat-value {% if career.pm > 0 %}pos{% elif career.pm < 0 %}neg{% endif %}">{{ career.pm|stringformat:"+d" }}</div><div class="stat-label">+/-</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.kills }}</div><div class="stat-label">Kills</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.deaths }}</div><div class="stat-label">Deaths</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.assists }}</div><div class="stat-label">Assists</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.fk|default_if_none:"–" }}</div><div class="stat-label">FK</div></div>
+      <div class="stat-card"><div class="stat-value">{{ career.fd|default_if_none:"–" }}</div><div class="stat-label">FD</div></div>
+    </div>
+
+    <h2 class="section-title">Agents</h2>
+    <div class="map-block">
+      <div class="table-wrap">
+        <table class="stat-table">
+          <thead>
+            <tr>
+              <th class="left">Agent</th>
+              <th>Maps</th>
+              <th>ACS</th>
+              <th>K/D</th>
+              <th>+/-</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in agent_rows %}
+            <tr>
+              <td class="left">
+                <img class="agent-icon" src="{{ a.icon }}" alt="" onerror="this.style.display='none'" style="margin-right:0.5rem">
+                {{ a.name }}
+              </td>
+              <td>{{ a.maps }}</td>
+              <td>{{ a.acs|floatformat:0|default:"–" }}</td>
+              <td>{{ a.kd|floatformat:2 }}</td>
+              <td class="{% if a.pm > 0 %}pos{% elif a.pm < 0 %}neg{% endif %}">{{ a.pm|stringformat:"+d" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">Recent maps</h2>
+    <div class="map-block">
+      <div class="table-wrap">
+        <table class="stat-table">
+          <thead>
+            <tr>
+              <th class="left">Match</th>
+              <th>Map</th>
+              <th>Agent</th>
+              <th>Score</th>
+              <th>K/D/A</th>
+              <th>+/-</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent %}
+            <tr>
+              <td class="left">
+                <a class="plain-link" href="{% url 'league:match_detail' r.match_id %}?map={{ r.map_number }}">vs {{ r.opponent }}</a>
+                <span class="muted">{{ r.date|date:"M j" }}</span>
+              </td>
+              <td>{{ r.map_name }}</td>
+              <td><img class="agent-icon" src="{{ r.icon }}" alt="{{ r.agent }}" title="{{ r.agent }}" onerror="this.style.display='none'" style="margin:0"></td>
+              <td class="{% if r.result == 'win' %}pos{% elif r.result == 'loss' %}neg{% endif %}">{{ r.mine }}–{{ r.theirs }}</td>
+              <td>{{ r.kills }}/{{ r.deaths }}/{{ r.assists }}</td>
+              <td class="{% if r.pm > 0 %}pos{% elif r.pm < 0 %}neg{% endif %}">{{ r.pm|stringformat:"+d" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <p class="muted">No stats recorded for this player yet.</p>
+  {% endif %}
+
+  {# SETTINGS PROFILE GOES HERE LATER: sensitivity and controller settings section #}
+{% endblock %}

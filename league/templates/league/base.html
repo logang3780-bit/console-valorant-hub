@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Console Valorant Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'league/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'league:home' %}">Console Valorant Hub</a>
+    <nav>
+      <a href="{% url 'league:home' %}">Home</a>
+      <a href="{% url 'league:events_list' %}">Events</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if request.path != "/" %}
+      <a class="back-link" href="{% url 'league:home' %}" id="back-link">← Back</a>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // Go back one page if the visitor came from this site; otherwise the link goes home.
+    var back = document.getElementById("back-link");
+    if (back) {
+      back.addEventListener("click", function (e) {
+        try {
+          if (document.referrer && new URL(document.referrer).origin === location.origin) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch (err) { /* fall through to the normal link */ }
+      });
+    }
+  </script>
+</body>
+</html>

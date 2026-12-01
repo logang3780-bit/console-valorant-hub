@@ -1,0 +1,39 @@
+<div class="table-wrap">
+  <table class="stat-table">
+    <thead>
+      <tr>
+        <th class="left">Player</th>
+        <th>ACS</th>
+        <th>K</th>
+        <th>D</th>
+        <th>A</th>
+        <th>+/-</th>
+        <th>K/D</th>
+        <th>FK</th>
+        <th>FD</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="left">
+          <span class="agent-icons n{{ r.agents|length }}">
+            {% for a in r.agents %}
+              <img class="agent-icon" src="{{ a.icon }}" alt="{{ a.name }}" title="{{ a.name }}" onerror="this.style.display='none'">
+            {% endfor %}
+          </span>
+          <a class="plain-link" href="{% url 'league:player_detail' r.player_id %}">{{ r.ign }}</a>
+        </td>
+        <td>{{ r.acs|floatformat:0|default:"–" }}</td>
+        <td>{{ r.kills }}</td>
+        <td>{{ r.deaths }}</td>
+        <td>{{ r.assists }}</td>
+        <td class="{% if r.pm > 0 %}pos{% elif r.pm < 0 %}neg{% endif %}">{{ r.pm|stringformat:"+d" }}</td>
+        <td>{{ r.kd|floatformat:2 }}</td>
+        <td>{{ r.fk|default_if_none:"–" }}</td>
+        <td>{{ r.fd|default_if_none:"–" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

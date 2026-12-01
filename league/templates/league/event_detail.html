@@ -1,0 +1,84 @@
+{% extends "league/base.html" %}
+
+{% block title %}{{ event.name }}{% endblock %}
+
+{% block content %}
+  <div class="team-header">
+    <div>
+      <h1>{{ event.name }}</h1>
+      <div class="muted">
+        {% if event.organizer %}{{ event.organizer }} · {% endif %}
+        {% if event.start_date %}{{ event.start_date|date:"M j, Y" }}{% if event.end_date %} – {{ event.end_date|date:"M j, Y" }}{% endif %}{% else %}Dates TBA{% endif %}
+        · <span class="status-pill {{ event.status }}">{{ event.get_status_display }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-tabs">
+    <a class="tab{% if tab == 'bracket' %} active{% endif %}" href="?tab=bracket">Bracket</a>
+    <a class="tab{% if tab == 'matches' %} active{% endif %}" href="?tab=matches">Matches</a>
+    <a class="tab{% if tab == 'teams' %} active{% endif %}" href="?tab=teams">Teams</a>
+  </div>
+
+  {% if tab == "bracket" %}
+    {% for stage in stages %}
+      <h2 class="section-title">{{ stage.name }}</h2>
+      <div class="bracket-scroll">
+        <div class="bracket-rounds">
+          {% for round in stage.rounds %}
+            <div class="bracket-round">
+              <div class="round-label">{{ round.label }}</div>
+              <div class="round-matches">
+                {% for m in round.matches %}
+                  <div class="bslot">
+                    <a class="bm" href="{% url 'league:match_detail' m.pk %}">
+                      <div class="bm-team{% if m.status == 'finished' and m.team1_score > m.team2_score %} winner{% endif %}">
+                        <span>{{ m.team1.name }}</span>
+                        <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team1_score }}{% endif %}</span>
+                      </div>
+                      <div class="bm-team{% if m.status == 'finished' and m.team2_score > m.team1_score %} winner{% endif %}">
+                        <span>{{ m.team2.name }}</span>
+                        <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team2_score }}{% endif %}</span>
+                      </div>
+                      <div class="bm-meta">{{ m.date|date:"M j, g:i A" }}</div>
+                    </a>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="muted">No bracket set up yet. Add a stage and round to the event's matches in the admin.</p>
+    {% endfor %}
+
+  {% elif tab == "matches" %}
+    {% if upcoming %}
+      <h2 class="section-title">Upcoming matches</h2>
+      {% for match in upcoming %}
+        {% include "league/_match_row.html" %}
+      {% endfor %}
+    {% endif %}
+
+    <h2 class="section-title">Results</h2>
+    {% for match in results %}
+      {% include "league/_match_row.html" %}
+    {% empty %}
+      <p class="muted">No results yet.</p>
+    {% endfor %}
+
+  {% else %}
+    <div class="team-grid">
+      {% for team in teams %}
+        <a class="team-card" href="{% url 'league:team_detail' team.pk %}">
+          {% if team.logo %}<img src="{{ team.logo.url }}" alt="">{% endif %}
+          <div class="team-card-name">{{ team.name }}</div>
+          {% if team.tag %}<div class="muted">{{ team.tag }}</div>{% endif %}
+        </a>
+      {% empty %}
+        <p class="muted">No teams in this event yet.</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

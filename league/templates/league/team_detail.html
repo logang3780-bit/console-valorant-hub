@@ -1,0 +1,61 @@
+{% extends "league/base.html" %}
+
+{% block title %}{{ team.name }}{% endblock %}
+
+{% block content %}
+  <div class="team-header">
+    {% if team.logo %}<img src="{{ team.logo.url }}" alt="">{% endif %}
+    <div>
+      <h1>{{ team.name }}{% if team.tag %} <span class="team-tag">{{ team.tag }}</span>{% endif %}</h1>
+      <div class="muted">{{ team.event.name }} · Series record {{ wins }}–{{ losses }}</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Roster</h2>
+  <div class="map-block">
+    {% if roster %}
+      <div class="table-wrap">
+        <table class="stat-table">
+          <thead>
+            <tr>
+              <th class="left">Player</th>
+              <th class="left">Role</th>
+              <th>Maps</th>
+              <th>ACS</th>
+              <th>K/D</th>
+              <th>+/-</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in roster %}
+            <tr>
+              <td class="left"><a class="plain-link" href="{% url 'league:player_detail' p.player_id %}">{{ p.ign }}</a></td>
+              <td class="left muted">{{ p.role|default:"–" }}</td>
+              <td>{{ p.maps }}</td>
+              <td>{{ p.acs|floatformat:0|default:"–" }}</td>
+              <td>{% if p.kd is None %}–{% else %}{{ p.kd|floatformat:2 }}{% endif %}</td>
+              <td class="{% if p.pm and p.pm > 0 %}pos{% elif p.pm and p.pm < 0 %}neg{% endif %}">{% if p.pm is None %}–{% else %}{{ p.pm|stringformat:"+d" }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No players on this roster yet.</p>
+    {% endif %}
+  </div>
+
+  {% if upcoming %}
+    <h2 class="section-title">Upcoming matches</h2>
+    {% for match in upcoming %}
+      {% include "league/_match_row.html" %}
+    {% endfor %}
+  {% endif %}
+
+  <h2 class="section-title">Results</h2>
+  {% for match in results %}
+    {% include "league/_match_row.html" %}
+  {% empty %}
+    <p class="muted">No results yet.</p>
+  {% endfor %}
+{% endblock %}

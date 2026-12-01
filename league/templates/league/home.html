@@ -1,0 +1,46 @@
+{% extends "league/base.html" %}
+
+{% block content %}
+  {% if events %}
+    <div class="event-filter">
+      {% for e in events %}
+        <a class="chip{% if selected and selected.pk == e.pk %} active{% endif %}" href="?event={{ e.pk }}">{{ e.name }}</a>
+      {% endfor %}
+      <a class="chip{% if not selected %} active{% endif %}" href="?event=all">All events</a>
+    </div>
+  {% endif %}
+
+  {% if selected %}
+    <div class="home-event">
+      <div>
+        <div class="event-name">{{ selected.name }}</div>
+        <div class="muted">
+          {% if selected.organizer %}{{ selected.organizer }} · {% endif %}
+          <span class="status-pill {{ selected.status }}">{{ selected.get_status_display }}</span>
+        </div>
+      </div>
+      <a class="event-link" href="{% url 'league:event_detail' selected.pk %}">Bracket, teams and all matches →</a>
+    </div>
+  {% endif %}
+
+  {% if live %}
+    <h2 class="section-title live">Live now</h2>
+    {% for match in live %}
+      {% include "league/_match_row.html" %}
+    {% endfor %}
+  {% endif %}
+
+  <h2 class="section-title">Upcoming matches</h2>
+  {% for match in upcoming %}
+    {% include "league/_match_row.html" %}
+  {% empty %}
+    <p class="muted">No upcoming matches yet.</p>
+  {% endfor %}
+
+  <h2 class="section-title">Recent results</h2>
+  {% for match in recent %}
+    {% include "league/_match_row.html" %}
+  {% empty %}
+    <p class="muted">No results yet.</p>
+  {% endfor %}
+{% endblock %}

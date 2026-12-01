@@ -1,0 +1,24 @@
+{% extends "league/base.html" %}
+
+{% block title %}Events{% endblock %}
+
+{% block content %}
+  <h2 class="section-title">Events</h2>
+  {% for event in events %}
+    <a class="event-card" href="{% url 'league:event_detail' event.pk %}">
+      <div>
+        <div class="event-name">{{ event.name }}</div>
+        <div class="muted">
+          {% if event.organizer %}{{ event.organizer }} · {% endif %}
+          {% if event.start_date %}{{ event.start_date|date:"M j, Y" }}{% if event.end_date %} – {{ event.end_date|date:"M j, Y" }}{% endif %}{% else %}Dates TBA{% endif %}
+        </div>
+      </div>
+      <div class="event-meta">
+        <span class="status-pill {{ event.status }}">{{ event.get_status_display }}</span>
+        <span class="muted">{{ event.team_count }} team{{ event.team_count|pluralize }} · {{ event.match_count }} match{{ event.match_count|pluralize:"es" }}</span>
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No events yet.</p>
+  {% endfor %}
+{% endblock %}

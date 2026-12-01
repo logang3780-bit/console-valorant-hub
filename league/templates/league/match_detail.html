@@ -1,0 +1,65 @@
+{% extends "league/base.html" %}
+
+{% block title %}{{ match.team1.name }} vs {{ match.team2.name }}{% endblock %}
+
+{% block content %}
+  <div class="match-header">
+    <a class="mh-team" href="{% url 'league:team_detail' match.team1.pk %}">
+      {% if match.team1.logo %}<img src="{{ match.team1.logo.url }}" alt="">{% endif %}
+      <span>{{ match.team1.name }}</span>
+    </a>
+
+    <div class="mh-center">
+      <div class="mh-score">
+        {% if match.status == "upcoming" %}vs{% else %}{{ match.team1_score }} : {{ match.team2_score }}{% endif %}
+      </div>
+      <div class="mh-meta">{{ match.date|date:"M j, Y, g:i A" }} · {{ match.get_status_display }}</div>
+    </div>
+
+    <a class="mh-team right" href="{% url 'league:team_detail' match.team2.pk %}">
+      <span>{{ match.team2.name }}</span>
+      {% if match.team2.logo %}<img src="{{ match.team2.logo.url }}" alt="">{% endif %}
+    </a>
+  </div>
+
+  {% if maps %}
+    <div class="map-tabs">
+      <a class="tab{% if not selected %} active{% endif %}" href="{% url 'league:match_detail' match.pk %}">All maps</a>
+      {% for m in maps %}
+        <a class="tab{% if selected and selected.pk == m.pk %} active{% endif %}" href="?map={{ m.map_number }}">
+          <span class="tab-name">{{ m.map_name }}</span>
+          <span class="tab-score">{{ m.team1_rounds }}–{{ m.team2_rounds }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if selected %}
+    <div class="map-block">
+      <div class="map-title">
+        <span>Map {{ selected.map_number }}: {{ selected.map_name }}</span>
+        <span>{{ selected.team1_rounds }} : {{ selected.team2_rounds }}</span>
+      </div>
+      {% if rows1 or rows2 %}
+        <div class="team-label">{{ match.team1.name }}</div>
+        {% include "league/_stat_table.html" with rows=rows1 %}
+        <div class="team-label">{{ match.team2.name }}</div>
+        {% include "league/_stat_table.html" with rows=rows2 %}
+      {% else %}
+        <p class="muted">No player stats entered for this map yet.</p>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="map-block">
+      <div class="map-title"><span>Series totals</span></div>
+      {% if rows1 or rows2 %}
+        <div class="team-label">{{ match.team1.name }}</div>
+        {% include "league/_stat_table.html" with rows=rows1 %}
+        <div class="team-label">{{ match.team2.name }}</div>
+        {% include "league/_stat_table.html" with rows=rows2 %}
+      {% else %}
+        <p class="muted">No player stats entered yet.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
