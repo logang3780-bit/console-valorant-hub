@@ -189,7 +189,7 @@ class MapResult(models.Model):
         ("Abyss", "Abyss"), ("Ascent", "Ascent"), ("Bind", "Bind"), ("Breeze", "Breeze"),
         ("Corrode", "Corrode"), ("Fracture", "Fracture"), ("Haven", "Haven"),
         ("Icebox", "Icebox"), ("Lotus", "Lotus"), ("Pearl", "Pearl"),
-        ("Split", "Split"), ("Sunset", "Sunset"),
+        ("Split", "Split"), ("Summit", "Summit"), ("Sunset", "Sunset"),
     ]
 
     match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="maps")
