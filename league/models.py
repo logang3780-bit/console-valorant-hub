@@ -38,6 +38,54 @@ class Team(models.Model):
         return self.name
 
 
+class Bracket(models.Model):
+    """One bracket or stage inside an event, like 'Last Chance Qualifier' or 'Playoffs'."""
+
+    FORMAT_CHOICES = [
+        ("single", "Single elimination"),
+        ("double", "Double elimination"),
+        ("round_robin", "Round robin / groups"),
+    ]
+
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="brackets")
+    name = models.CharField(max_length=100)
+    format = models.CharField(max_length=20, choices=FORMAT_CHOICES, default="single")
+    order = models.PositiveSmallIntegerField(
+        default=1, help_text="Order on the event page. 1 shows first."
+    )
+
+    class Meta:
+        ordering = ["order", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["event", "name"], name="unique_bracket_name_per_event"),
+        ]
+
+    def __str__(self):
+        return f"{self.event} - {self.name}"
+
+
+class BracketSeed(models.Model):
+    """Which team holds which seed in a bracket."""
+
+    bracket = models.ForeignKey(Bracket, on_delete=models.CASCADE, related_name="seeds")
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="bracket_seeds")
+    seed = models.PositiveSmallIntegerField()
+
+    class Meta:
+        ordering = ["seed"]
+        constraints = [
+            models.UniqueConstraint(fields=["bracket", "team"], name="unique_team_per_bracket"),
+            models.UniqueConstraint(fields=["bracket", "seed"], name="unique_seed_per_bracket"),
+        ]
+
+    def clean(self):
+        if self.bracket_id and self.team_id and self.team.event_id != self.bracket.event_id:
+            raise ValidationError("That team isn't in this bracket's event.")
+
+    def __str__(self):
+        return f"#{self.seed} {self.team} ({self.bracket})"
+
+
 class Player(models.Model):
     ROLE_CHOICES = [
         ("duelist", "Duelist"),
@@ -84,6 +132,11 @@ class Match(models.Model):
         ("live", "Live"),
         ("finished", "Finished"),
     ]
+    SIDE_CHOICES = [
+        ("upper", "Upper bracket"),
+        ("lower", "Lower bracket"),
+        ("grand", "Grand final"),
+    ]
 
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="matches")
     team1 = models.ForeignKey(Team, on_delete=models.PROTECT, related_name="home_matches")
@@ -93,22 +146,55 @@ class Match(models.Model):
     team1_score = models.IntegerField(default=0)  # maps won
     team2_score = models.IntegerField(default=0)  # maps won
 
-    # Bracket placement (all optional). Leave round_label empty for matches that aren't in a bracket.
-    stage = models.CharField(max_length=50, blank=True)         # e.g. "Upper Bracket", "Lower Bracket", "Group A"
-    round_label = models.CharField(max_length=50, blank=True)   # e.g. "Quarterfinals"
-    round_order = models.PositiveSmallIntegerField(default=0)   # 1, 2, 3... left-to-right column order
+    # Bracket placement (all optional)
+    bracket = models.ForeignKey(
+        Bracket, on_delete=models.SET_NULL, null=True, blank=True, related_name="matches"
+    )
+    side = models.CharField(
+        max_length=10, choices=SIDE_CHOICES, blank=True,
+        help_text="Double elimination only. Leave empty for single elimination and groups.",
+    )
+    round_label = models.CharField(
+        max_length=50, blank=True, help_text="Shown above the column, like 'Quarterfinals'."
+    )
+    round_order = models.PositiveSmallIntegerField(
+        default=0, help_text="Column position, left to right: 1, 2, 3..."
+    )
+    slot = models.PositiveSmallIntegerField(
+        default=0,
+        help_text="Top-to-bottom position within the round: 1, 2, 3... Leave 0 to sort by date.",
+    )
 
     class Meta:
         ordering = ["-date"]  # newest matches first
+
+    def clean(self):
+        if self.team1_id and self.team2_id and self.team1_id == self.team2_id:
+            raise ValidationError("A team can't play itself.")
+        if self.event_id:
+            if self.team1_id and self.team1.event_id != self.event_id:
+                raise ValidationError({"team1": "This team isn't in the match's event."})
+            if self.team2_id and self.team2.event_id != self.event_id:
+                raise ValidationError({"team2": "This team isn't in the match's event."})
+            if self.bracket_id and self.bracket.event_id != self.event_id:
+                raise ValidationError({"bracket": "This bracket belongs to a different event."})
 
     def __str__(self):
         return f"{self.team1} vs {self.team2} ({self.date:%b %d, %Y})"
 
 
 class MapResult(models.Model):
+    # Edit this list when the map pool changes
+    MAP_CHOICES = [
+        ("Abyss", "Abyss"), ("Ascent", "Ascent"), ("Bind", "Bind"), ("Breeze", "Breeze"),
+        ("Corrode", "Corrode"), ("Fracture", "Fracture"), ("Haven", "Haven"),
+        ("Icebox", "Icebox"), ("Lotus", "Lotus"), ("Pearl", "Pearl"),
+        ("Split", "Split"), ("Sunset", "Sunset"),
+    ]
+
     match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="maps")
     map_number = models.PositiveSmallIntegerField()  # 1, 2, or 3
-    map_name = models.CharField(max_length=50)       # e.g. "Ascent"
+    map_name = models.CharField(max_length=50, choices=MAP_CHOICES)
     team1_rounds = models.PositiveSmallIntegerField(default=0)
     team2_rounds = models.PositiveSmallIntegerField(default=0)
 

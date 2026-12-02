@@ -1,0 +1,78 @@
+{% extends "league/base.html" %}
+
+{% block title %}Agent stats{% endblock %}
+
+{% block content %}
+  <h2 class="section-title">Agent stats</h2>
+
+  <div class="event-filter">
+    {% for c in event_chips %}
+      <a class="chip{% if c.active %} active{% endif %}" href="{{ c.url }}">{{ c.label }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="map-tabs">
+    {% for t in map_tabs %}
+      <a class="tab{% if t.active %} active{% endif %}" href="{{ t.url }}">
+        <span class="tab-name">{{ t.label }}</span>
+        <span class="tab-score">{{ t.count }} map{{ t.count|pluralize }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="map-block">
+    <div class="map-title">
+      <span>{% if map_name %}{{ map_name }}{% else %}All maps{% endif %}</span>
+      <span class="muted">Most picked first</span>
+    </div>
+
+    {% if rows %}
+      <div class="table-wrap">
+        <table class="stat-table">
+          <thead>
+            <tr>
+              <th class="left">Agent</th>
+              <th>Picks</th>
+              <th>Pick %</th>
+              <th>Win %</th>
+              <th>Win % (no mirror)</th>
+              <th>K/D</th>
+              <th>ACS</th>
+              <th>Avg K / D / A</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td class="left">
+                <img class="agent-icon" src="{{ r.icon }}" alt="" onerror="this.style.display='none'" style="margin-right:0.5rem">
+                <a class="plain-link" href="{{ r.url }}">{{ r.agent }}</a>
+              </td>
+              <td>{{ r.picks }}</td>
+              <td>{{ r.pick_rate|floatformat:0 }}%</td>
+              <td class="{% if r.win_rate is not None and r.win_rate > 50 %}pos{% elif r.win_rate is not None and r.win_rate < 50 %}neg{% endif %}">
+                {% if r.win_rate is None %}–{% else %}{{ r.win_rate|floatformat:0 }}%{% endif %}
+                <span class="muted small">({{ r.games }})</span>
+              </td>
+              <td class="{% if r.nm_win_rate is not None and r.nm_win_rate > 50 %}pos{% elif r.nm_win_rate is not None and r.nm_win_rate < 50 %}neg{% endif %}">
+                {% if r.nm_win_rate is None %}–{% else %}{{ r.nm_win_rate|floatformat:0 }}%{% endif %}
+                <span class="muted small">({{ r.nm_games }})</span>
+              </td>
+              <td>{{ r.kd|floatformat:2 }}</td>
+              <td>{{ r.acs|floatformat:0|default:"–" }}</td>
+              <td>{{ r.avg_k|floatformat:1 }} / {{ r.avg_d|floatformat:1 }} / {{ r.avg_a|floatformat:1 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small note">
+        Based on {{ maps_in_view }} map{{ maps_in_view|pluralize }}. Pick % is the share of teams that played the agent.
+        No mirror leaves out games where the other team played the same agent on that map.
+        Numbers in brackets are the games behind each win rate.
+      </p>
+    {% else %}
+      <p class="muted">No player stats entered yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

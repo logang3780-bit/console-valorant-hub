@@ -1,11 +1,17 @@
-import re
+from urllib.parse import urlencode
 
 from django.db.models import Avg, Count, Q, Sum
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
-from django.templatetags.static import static
+from django.urls import reverse
 
+from .agent_stats import (
+    AGENT_BY_SLUG, agent_breakdown, agent_icon, compute as compute_agent_stats,
+)
 from .models import Event, Match, Player, PlayerMapStat, Team
 
+
+# ---------------------------------------------------------------- home / events
 
 def home(request):
     events = list(Event.objects.all())  # newest first
@@ -42,38 +48,108 @@ def events_list(request):
     return render(request, "league/events_list.html", {"events": events})
 
 
+SIDE_ORDER = ["", "upper", "lower", "grand"]
+SIDE_NAMES = {"": "", "upper": "Upper bracket", "lower": "Lower bracket", "grand": "Grand final"}
+
+
+def build_blocks(matches):
+    """
+    Group a bracket's matches by side (upper / lower / grand), then by round.
+    Each round also says how to draw its connector lines:
+      "pair"     the next round has half as many matches (two matches feed one)
+      "straight" the next round has the same number of matches (one feeds one)
+      ""         no lines
+    """
+    by_side = {}
+    for m in matches:
+        by_side.setdefault(m.side, []).append(m)
+
+    blocks = []
+    for side in sorted(by_side, key=lambda s: SIDE_ORDER.index(s) if s in SIDE_ORDER else 99):
+        rounds = {}
+        for m in sorted(by_side[side], key=lambda m: (m.slot, m.date, m.id)):
+            r = rounds.setdefault(m.round_order, {"label": m.round_label, "matches": []})
+            if not r["label"] and m.round_label:
+                r["label"] = m.round_label
+            r["matches"].append(m)
+        ordered = [rounds[k] for k in sorted(rounds)]
+
+        for i, r in enumerate(ordered):
+            nxt = ordered[i + 1] if i + 1 < len(ordered) else None
+            n = len(r["matches"])
+            nn = len(nxt["matches"]) if nxt else 0
+            if nxt and nn * 2 == n:
+                r["out"] = "pair"
+            elif nxt and nn == n:
+                r["out"] = "straight"
+            else:
+                r["out"] = ""
+            r["has_in"] = i > 0 and ordered[i - 1]["out"] != ""
+        blocks.append({"name": SIDE_NAMES.get(side, side), "rounds": ordered})
+    return blocks
+
+
+def build_standings(matches, seeded_teams):
+    """Wins, losses and map differential for a round robin / group bracket."""
+    table = {}
+
+    def row(team):
+        return table.setdefault(team.id, {"team": team, "w": 0, "l": 0, "mw": 0, "ml": 0})
+
+    for t in seeded_teams:
+        row(t)
+    for m in matches:
+        a, b = row(m.team1), row(m.team2)
+        if m.status != "finished":
+            continue
+        a["mw"] += m.team1_score
+        a["ml"] += m.team2_score
+        b["mw"] += m.team2_score
+        b["ml"] += m.team1_score
+        if m.team1_score > m.team2_score:
+            a["w"] += 1
+            b["l"] += 1
+        elif m.team2_score > m.team1_score:
+            b["w"] += 1
+            a["l"] += 1
+
+    rows = list(table.values())
+    for r in rows:
+        r["diff"] = r["mw"] - r["ml"]
+    rows.sort(key=lambda r: (-r["w"], -r["diff"], r["team"].name))
+    return rows
+
+
 def event_detail(request, pk):
     event = get_object_or_404(Event, pk=pk)
     matches = event.matches.select_related("team1", "team2")
 
-    # Bracket: group matches by stage, then by round (columns, left to right)
-    bracketed = list(matches.exclude(round_label="").order_by("date"))
-    stage_names = []
-    for m in bracketed:
-        if m.stage not in stage_names:
-            stage_names.append(m.stage)  # stages appear in the order of their earliest match
-
-    stages = []
-    for name in stage_names:
-        rounds = {}
-        for m in bracketed:
-            if m.stage != name:
-                continue
-            r = rounds.setdefault(m.round_order, {"label": m.round_label, "matches": []})
-            r["matches"].append(m)
-        stages.append({
-            "name": name or "Bracket",
-            "rounds": [rounds[k] for k in sorted(rounds)],
+    brackets = []
+    for b in event.brackets.prefetch_related("seeds__team"):
+        seeds = list(b.seeds.all())
+        seed_of = {s.team_id: s.seed for s in seeds}
+        ms = list(b.matches.select_related("team1", "team2").order_by("date", "id"))
+        for m in ms:
+            m.seed1 = seed_of.get(m.team1_id)
+            m.seed2 = seed_of.get(m.team2_id)
+        is_table = b.format == "round_robin"
+        brackets.append({
+            "obj": b,
+            "seeds": seeds,
+            "matches": ms,
+            "is_table": is_table,
+            "blocks": [] if is_table else build_blocks(ms),
+            "standings": build_standings(ms, [s.team for s in seeds]) if is_table else [],
         })
 
     tab = request.GET.get("tab")
     if tab not in ("matches", "bracket", "teams"):
-        tab = "bracket" if stages else "matches"
+        tab = "bracket" if any(b["matches"] or b["seeds"] for b in brackets) else "matches"
 
     context = {
         "event": event,
         "tab": tab,
-        "stages": stages,
+        "brackets": brackets,
         "upcoming": matches.filter(status__in=["upcoming", "live"]).order_by("date"),
         "results": matches.filter(status="finished"),
         "teams": event.teams.order_by("name"),
@@ -81,11 +157,94 @@ def event_detail(request, pk):
     return render(request, "league/event_detail.html", context)
 
 
-def agent_icon(agent):
-    """URL of an agent's image: 'KAY/O' -> .../agents/kayo.png"""
-    slug = re.sub(r"[^a-z0-9]", "", agent.lower())
-    return static(f"league/agents/{slug}.png")
+# ---------------------------------------------------------------- agent stats
 
+def _selected_event(request):
+    raw = request.GET.get("event")
+    if raw and raw.isdigit():
+        return Event.objects.filter(pk=int(raw)).first()
+    return None
+
+
+def _qs(**params):
+    params = {k: v for k, v in params.items() if v}
+    return "?" + urlencode(params) if params else ""
+
+
+def _event_chips(request, event, **keep):
+    chips = [{
+        "label": "All events",
+        "url": request.path + _qs(**keep),
+        "active": event is None,
+    }]
+    for e in Event.objects.all():
+        chips.append({
+            "label": e.name,
+            "url": request.path + _qs(event=e.pk, **keep),
+            "active": event is not None and e.pk == event.pk,
+        })
+    return chips
+
+
+def agents_overview(request):
+    event = _selected_event(request)
+    event_id = event.pk if event else None
+    data = compute_agent_stats(event)
+
+    map_name = request.GET.get("map")
+    if map_name not in data["maps"]:
+        map_name = None
+    rows = data["maps"][map_name] if map_name else data["overall"]
+
+    for r in rows:
+        r["url"] = reverse("league:agent_detail", args=[r["slug"]]) + _qs(event=event_id)
+
+    map_tabs = [{
+        "label": "All maps",
+        "count": data["maps_total"],
+        "url": request.path + _qs(event=event_id),
+        "active": map_name is None,
+    }]
+    for m in sorted(data["maps"], key=lambda m: (-data["maps_played"][m], m)):
+        map_tabs.append({
+            "label": m,
+            "count": data["maps_played"][m],
+            "url": request.path + _qs(event=event_id, map=m),
+            "active": m == map_name,
+        })
+
+    context = {
+        "rows": rows,
+        "map_tabs": map_tabs,
+        "event_chips": _event_chips(request, event, map=map_name),
+        "map_name": map_name,
+        "maps_in_view": data["maps_played"][map_name] if map_name else data["maps_total"],
+    }
+    return render(request, "league/agents_list.html", context)
+
+
+def agent_detail(request, slug):
+    agent = AGENT_BY_SLUG.get(slug)
+    if agent is None:
+        raise Http404("No such agent")
+
+    event = _selected_event(request)
+    data = compute_agent_stats(event)
+    info = agent_breakdown(data, agent)
+
+    context = {
+        "agent": agent,
+        "icon": agent_icon(agent),
+        "overall": info["overall"],
+        "per_map": info["per_map"],
+        "players": info["players"],
+        "event_chips": _event_chips(request, event),
+        "back_url": reverse("league:agents") + _qs(event=event.pk if event else None),
+    }
+    return render(request, "league/agent_detail.html", context)
+
+
+# ---------------------------------------------------------------- matches / teams / players
 
 def build_row(player_id, ign, agents, acs, kills, deaths, assists, fk, fd):
     """One table row. `agents` is a list of agent names (one per map played)."""
