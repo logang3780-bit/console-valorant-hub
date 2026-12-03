@@ -1,0 +1,2365 @@
+{
+  "event": {
+    "name": "CVA",
+    "organizer": "CVA",
+    "status": "ongoing"
+  },
+  "teams": [
+    {
+      "name": "Black Bulls",
+      "tag": "BB",
+      "players": [
+        {
+          "ign": "Kryp"
+        },
+        {
+          "ign": "persona"
+        },
+        {
+          "ign": "colsn"
+        },
+        {
+          "ign": "johnporkgaultier"
+        },
+        {
+          "ign": "Chronic 777"
+        },
+        {
+          "ign": "TTV Dovahkiinsrt"
+        },
+        {
+          "ign": "fox"
+        }
+      ]
+    },
+    {
+      "name": "Grinds",
+      "tag": "GRD",
+      "players": [
+        {
+          "ign": "Luna"
+        },
+        {
+          "ign": "dead man walking"
+        },
+        {
+          "ign": "aqua"
+        },
+        {
+          "ign": "malice"
+        },
+        {
+          "ign": "it almost worked"
+        },
+        {
+          "ign": "j4y"
+        },
+        {
+          "ign": "Blonde"
+        },
+        {
+          "ign": "Done for Me"
+        }
+      ]
+    },
+    {
+      "name": "Smoke",
+      "tag": "SMK",
+      "players": [
+        {
+          "ign": "CloveK"
+        },
+        {
+          "ign": "Nobody but you"
+        },
+        {
+          "ign": "vairyu"
+        },
+        {
+          "ign": "nothing like uuu"
+        },
+        {
+          "ign": "arrival"
+        },
+        {
+          "ign": "1600nuggyanthem"
+        },
+        {
+          "ign": "Chadawesomeguy69"
+        }
+      ]
+    },
+    {
+      "name": "Pomni Haven",
+      "tag": "PMH",
+      "players": [
+        {
+          "ign": "hedgehoglover95"
+        },
+        {
+          "ign": "first love"
+        },
+        {
+          "ign": "op1"
+        },
+        {
+          "ign": "garrett ryusei"
+        },
+        {
+          "ign": "Jerry"
+        },
+        {
+          "ign": "Bloodycesar47"
+        },
+        {
+          "ign": "BR1KKY"
+        },
+        {
+          "ign": "gilbert"
+        }
+      ]
+    },
+    {
+      "name": "Silver Surfers",
+      "tag": "SS",
+      "players": [
+        {
+          "ign": "Silvxrh"
+        },
+        {
+          "ign": "Nate"
+        },
+        {
+          "ign": "TtvEchoRexx"
+        },
+        {
+          "ign": "Shminky"
+        },
+        {
+          "ign": "Lunar"
+        },
+        {
+          "ign": "WakandanPizza"
+        },
+        {
+          "ign": "Soapzator"
+        }
+      ]
+    },
+    {
+      "name": "Pawsocklovers",
+      "tag": "PAW",
+      "players": [
+        {
+          "ign": "renji"
+        },
+        {
+          "ign": "propertties"
+        },
+        {
+          "ign": "jakob"
+        },
+        {
+          "ign": "repeek"
+        },
+        {
+          "ign": "dieflyer"
+        },
+        {
+          "ign": "twitch yamsieee"
+        }
+      ]
+    },
+    {
+      "name": "Dwarf Pounders",
+      "tag": "DWP",
+      "players": [
+        {
+          "ign": "dino"
+        },
+        {
+          "ign": "GOLDLEADER23"
+        },
+        {
+          "ign": "penjavu"
+        },
+        {
+          "ign": "Jack"
+        },
+        {
+          "ign": "Jenni"
+        },
+        {
+          "ign": "wydbinkyy"
+        },
+        {
+          "ign": "inter yamal"
+        }
+      ]
+    },
+    {
+      "name": "JuggyWuggy",
+      "tag": "JW",
+      "players": [
+        {
+          "ign": "NBA Lig"
+        },
+        {
+          "ign": "psychoticgoat76"
+        },
+        {
+          "ign": "haunt"
+        },
+        {
+          "ign": "rumors"
+        },
+        {
+          "ign": "shrimp"
+        },
+        {
+          "ign": "HappyPenguin6841"
+        },
+        {
+          "ign": "karleewyd"
+        }
+      ]
+    },
+    {
+      "name": "Unsigned",
+      "tag": "UNS",
+      "players": [
+        {
+          "ign": "beyond hardstuck"
+        },
+        {
+          "ign": "catboy elo"
+        },
+        {
+          "ign": "Super evil Dom"
+        },
+        {
+          "ign": "TRICKROOMURSALNA"
+        },
+        {
+          "ign": "trndsttr"
+        },
+        {
+          "ign": "poopybutt"
+        },
+        {
+          "ign": "emerge"
+        },
+        {
+          "ign": "needy catboy"
+        },
+        {
+          "ign": "Griselda Ghost"
+        }
+      ]
+    },
+    {
+      "name": "Upset",
+      "tag": "UPS",
+      "players": [
+        {
+          "ign": "coldestdraconic"
+        },
+        {
+          "ign": "i wonder"
+        },
+        {
+          "ign": "honestly nvrmind"
+        },
+        {
+          "ign": "Woccy"
+        },
+        {
+          "ign": "ANX Rintaro"
+        },
+        {
+          "ign": "Tbvexx"
+        },
+        {
+          "ign": "u are dangerous"
+        }
+      ]
+    },
+    {
+      "name": "No Defaults",
+      "tag": "NDF",
+      "players": [
+        {
+          "ign": "Stick"
+        },
+        {
+          "ign": "gyan"
+        },
+        {
+          "ign": "nvr ending dream"
+        },
+        {
+          "ign": "Asta"
+        },
+        {
+          "ign": "UxKxOxN"
+        },
+        {
+          "ign": "cyndaquil"
+        },
+        {
+          "ign": "Crz"
+        },
+        {
+          "ign": "brndn"
+        }
+      ]
+    },
+    {
+      "name": "Frag or Die",
+      "tag": "FOD",
+      "players": [
+        {
+          "ign": "Wvh0"
+        },
+        {
+          "ign": "dutch"
+        },
+        {
+          "ign": "Whoistemp"
+        },
+        {
+          "ign": "juju"
+        },
+        {
+          "ign": "Chöso εïз"
+        },
+        {
+          "ign": "Ejames0705"
+        },
+        {
+          "ign": "meetupc"
+        },
+        {
+          "ign": "mei"
+        },
+        {
+          "ign": "skeezy"
+        }
+      ]
+    },
+    {
+      "name": "Misfits",
+      "tag": "MIS",
+      "players": [
+        {
+          "ign": "Aspect"
+        },
+        {
+          "ign": "atl"
+        },
+        {
+          "ign": "tell me lies"
+        },
+        {
+          "ign": "heist"
+        },
+        {
+          "ign": "no contempt"
+        },
+        {
+          "ign": "Mj"
+        },
+        {
+          "ign": "peace i leave"
+        },
+        {
+          "ign": "rig"
+        },
+        {
+          "ign": "persist"
+        },
+        {
+          "ign": "jakob (Misfits sub)"
+        }
+      ]
+    },
+    {
+      "name": "Nightfall",
+      "tag": "NTF",
+      "players": [
+        {
+          "ign": "ANX arod"
+        },
+        {
+          "ign": "Xim"
+        },
+        {
+          "ign": "february 14"
+        },
+        {
+          "ign": "Sebok6ix"
+        },
+        {
+          "ign": "Peanut Butter"
+        },
+        {
+          "ign": "too far too gone"
+        },
+        {
+          "ign": "Sebok6ix YSL"
+        }
+      ]
+    },
+    {
+      "name": "XMEN",
+      "tag": "XM",
+      "players": [
+        {
+          "ign": "pawsocklover95"
+        },
+        {
+          "ign": "yourlieinapril"
+        },
+        {
+          "ign": "losing my mind"
+        },
+        {
+          "ign": "robezy"
+        },
+        {
+          "ign": "right my wrongs"
+        },
+        {
+          "ign": "rep"
+        },
+        {
+          "ign": "solrrz"
+        },
+        {
+          "ign": "aku no hana"
+        }
+      ]
+    },
+    {
+      "name": "Texas Chilli Bowls",
+      "tag": "TCB",
+      "players": [
+        {
+          "ign": "twitch ehnoy"
+        },
+        {
+          "ign": "yExoticc"
+        },
+        {
+          "ign": "nico"
+        },
+        {
+          "ign": "3 bands"
+        },
+        {
+          "ign": "heartpacing"
+        },
+        {
+          "ign": "1ms"
+        },
+        {
+          "ign": "tailwind"
+        },
+        {
+          "ign": "R0yal"
+        },
+        {
+          "ign": "Compi"
+        }
+      ]
+    },
+    {
+      "name": "Johans Puppy Boys",
+      "tag": "JPB",
+      "players": [
+        {
+          "ign": "Johan"
+        },
+        {
+          "ign": "Kuro"
+        },
+        {
+          "ign": "JpYuto"
+        },
+        {
+          "ign": "mandrr"
+        },
+        {
+          "ign": "Rush"
+        },
+        {
+          "ign": "Prodigy"
+        },
+        {
+          "ign": "Sqeaker"
+        },
+        {
+          "ign": "Pain"
+        }
+      ]
+    }
+  ],
+  "brackets": [
+    {
+      "name": "Play-Ins",
+      "format": "double",
+      "order": 1,
+      "seeds": [
+        "Smoke",
+        "Silver Surfers",
+        "Pomni Haven",
+        "Grinds",
+        "No Defaults",
+        "XMEN",
+        "Texas Chilli Bowls",
+        "Upset",
+        "Unsigned",
+        "Johans Puppy Boys",
+        "Nightfall",
+        "Frag or Die",
+        "Misfits"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "team1": "No Defaults",
+      "team2": "Frag or Die",
+      "date": "2026-11-30 18:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R1",
+      "round_order": 1,
+      "slot": 2,
+      "maps": [
+        {
+          "map": "Sunset",
+          "team1_rounds": 13,
+          "team2_rounds": 0,
+          "stats": [
+            {
+              "player": "UxKxOxN",
+              "agent": "Waylay",
+              "k": 17,
+              "d": 5,
+              "a": 1,
+              "fk": 4
+            },
+            {
+              "player": "Asta",
+              "agent": "Sage",
+              "k": 15,
+              "d": 10,
+              "a": 4,
+              "fk": 1
+            },
+            {
+              "player": "nvr ending dream",
+              "agent": "KAY/O",
+              "k": 13,
+              "d": 4,
+              "a": 4,
+              "fk": 1
+            },
+            {
+              "player": "gyan",
+              "agent": "Sova",
+              "k": 10,
+              "d": 3,
+              "a": 6,
+              "fk": 2
+            },
+            {
+              "player": "Stick",
+              "agent": "Breach",
+              "k": 10,
+              "d": 3,
+              "a": 6,
+              "fk": 0
+            },
+            {
+              "player": "Ejames0705",
+              "agent": "Reyna",
+              "k": 9,
+              "d": 13,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "dutch",
+              "agent": "Sage",
+              "k": 4,
+              "d": 13,
+              "a": 4,
+              "fk": 0
+            },
+            {
+              "player": "Wvh0",
+              "agent": "Waylay",
+              "k": 4,
+              "d": 13,
+              "a": 4,
+              "fk": 1
+            },
+            {
+              "player": "meetupc",
+              "agent": "KAY/O",
+              "k": 4,
+              "d": 13,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "Whoistemp",
+              "agent": "Tejo",
+              "k": 3,
+              "d": 13,
+              "a": 4,
+              "fk": 2
+            }
+          ],
+          "number": 1
+        },
+        {
+          "map": "Summit",
+          "team1_rounds": 13,
+          "team2_rounds": 9,
+          "stats": [
+            {
+              "player": "Ejames0705",
+              "agent": "Sage",
+              "k": 26,
+              "d": 18,
+              "a": 10,
+              "fk": 1
+            },
+            {
+              "player": "meetupc",
+              "agent": "Jett",
+              "k": 25,
+              "d": 18,
+              "a": 2,
+              "fk": 5
+            },
+            {
+              "player": "nvr ending dream",
+              "agent": "Jett",
+              "k": 24,
+              "d": 15,
+              "a": 2,
+              "fk": 4
+            },
+            {
+              "player": "Asta",
+              "agent": "Iso",
+              "k": 20,
+              "d": 18,
+              "a": 11,
+              "fk": 0
+            },
+            {
+              "player": "UxKxOxN",
+              "agent": "Waylay",
+              "k": 17,
+              "d": 17,
+              "a": 10,
+              "fk": 5
+            },
+            {
+              "player": "mei",
+              "agent": "Tejo",
+              "k": 15,
+              "d": 15,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "Stick",
+              "agent": "Breach",
+              "k": 15,
+              "d": 16,
+              "a": 3,
+              "fk": 0
+            },
+            {
+              "player": "Wvh0",
+              "agent": "Waylay",
+              "k": 13,
+              "d": 21,
+              "a": 5,
+              "fk": 5
+            },
+            {
+              "player": "gyan",
+              "agent": "Sage",
+              "k": 12,
+              "d": 22,
+              "a": 16,
+              "fk": 1
+            },
+            {
+              "player": "Whoistemp",
+              "agent": "Tejo",
+              "k": 9,
+              "d": 16,
+              "a": 3,
+              "fk": 0
+            }
+          ],
+          "number": 2
+        }
+      ]
+    },
+    {
+      "team1": "Misfits",
+      "team2": "Grinds",
+      "date": "2026-11-30 20:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R1",
+      "round_order": 1,
+      "slot": 3,
+      "maps": [
+        {
+          "map": "Lotus",
+          "team1_rounds": 8,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "malice",
+              "agent": "Jett",
+              "k": 25,
+              "d": 14,
+              "a": 3,
+              "fk": 5
+            },
+            {
+              "player": "aqua",
+              "agent": "Deadlock",
+              "k": 21,
+              "d": 12,
+              "a": 11,
+              "fk": 1
+            },
+            {
+              "player": "jakob (Misfits sub)",
+              "agent": "Yoru",
+              "k": 19,
+              "d": 17,
+              "a": 9,
+              "fk": 4
+            },
+            {
+              "player": "heist",
+              "agent": "Deadlock",
+              "k": 17,
+              "d": 14,
+              "a": 3,
+              "fk": 0
+            },
+            {
+              "player": "it almost worked",
+              "agent": "KAY/O",
+              "k": 14,
+              "d": 17,
+              "a": 6,
+              "fk": 0
+            },
+            {
+              "player": "peace i leave",
+              "agent": "Iso",
+              "k": 14,
+              "d": 18,
+              "a": 2,
+              "fk": 4
+            },
+            {
+              "player": "Luna",
+              "agent": "Iso",
+              "k": 13,
+              "d": 15,
+              "a": 5,
+              "fk": 3
+            },
+            {
+              "player": "no contempt",
+              "agent": "Sage",
+              "k": 11,
+              "d": 19,
+              "a": 9,
+              "fk": 1
+            },
+            {
+              "player": "j4y",
+              "agent": "Omen",
+              "k": 10,
+              "d": 9,
+              "a": 12,
+              "fk": 2
+            },
+            {
+              "player": "atl",
+              "agent": "KAY/O",
+              "k": 6,
+              "d": 16,
+              "a": 5,
+              "fk": 1
+            }
+          ],
+          "number": 1
+        },
+        {
+          "map": "Corrode",
+          "team1_rounds": 7,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "it almost worked",
+              "agent": "Viper",
+              "k": 23,
+              "d": 11,
+              "a": 3,
+              "fk": 4
+            },
+            {
+              "player": "j4y",
+              "agent": "Waylay",
+              "k": 20,
+              "d": 13,
+              "a": 4,
+              "fk": 3
+            },
+            {
+              "player": "peace i leave",
+              "agent": "Cypher",
+              "k": 20,
+              "d": 16,
+              "a": 0,
+              "fk": 2
+            },
+            {
+              "player": "Luna",
+              "agent": "Sage",
+              "k": 18,
+              "d": 14,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "jakob (Misfits sub)",
+              "agent": "Yoru",
+              "k": 15,
+              "d": 16,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "malice",
+              "agent": "Jett",
+              "k": 14,
+              "d": 10,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "aqua",
+              "agent": "Deadlock",
+              "k": 11,
+              "d": 10,
+              "a": 7,
+              "fk": 2
+            },
+            {
+              "player": "heist",
+              "agent": "Deadlock",
+              "k": 10,
+              "d": 17,
+              "a": 6,
+              "fk": 1
+            },
+            {
+              "player": "no contempt",
+              "agent": "Jett",
+              "k": 10,
+              "d": 17,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "rig",
+              "agent": "Sage",
+              "k": 3,
+              "d": 21,
+              "a": 7,
+              "fk": 0
+            }
+          ],
+          "number": 2
+        }
+      ]
+    },
+    {
+      "team1": "Nightfall",
+      "team2": "XMEN",
+      "date": "2026-12-01 20:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R1",
+      "round_order": 1,
+      "slot": 4,
+      "maps": [
+        {
+          "map": "Haven",
+          "team1_rounds": 5,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "solrrz",
+              "agent": "Jett",
+              "k": 21,
+              "d": 10,
+              "a": 1,
+              "fk": 6
+            },
+            {
+              "player": "yourlieinapril",
+              "agent": "Cypher",
+              "k": 20,
+              "d": 10,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "Sebok6ix YSL",
+              "agent": "Sage",
+              "k": 18,
+              "d": 18,
+              "a": 6,
+              "fk": 0
+            },
+            {
+              "player": "rep",
+              "agent": "Phoenix",
+              "k": 17,
+              "d": 13,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "right my wrongs",
+              "agent": "Sage",
+              "k": 15,
+              "d": 13,
+              "a": 8,
+              "fk": 1
+            },
+            {
+              "player": "too far too gone",
+              "agent": "Tejo",
+              "k": 13,
+              "d": 17,
+              "a": 0,
+              "fk": 2
+            },
+            {
+              "player": "Sebok6ix",
+              "agent": "Jett",
+              "k": 12,
+              "d": 13,
+              "a": 5,
+              "fk": 0
+            },
+            {
+              "player": "ANX arod",
+              "agent": "Raze",
+              "k": 10,
+              "d": 16,
+              "a": 1,
+              "fk": 2
+            },
+            {
+              "player": "pawsocklover95",
+              "agent": "Sova",
+              "k": 7,
+              "d": 12,
+              "a": 8,
+              "fk": 0
+            },
+            {
+              "player": "Xim",
+              "agent": "KAY/O",
+              "k": 5,
+              "d": 17,
+              "a": 6,
+              "fk": 1
+            }
+          ],
+          "number": 1
+        },
+        {
+          "map": "Corrode",
+          "team1_rounds": 7,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "Xim",
+              "agent": "Omen",
+              "k": 22,
+              "d": 14,
+              "a": 2,
+              "fk": 3
+            },
+            {
+              "player": "solrrz",
+              "agent": "Jett",
+              "k": 19,
+              "d": 16,
+              "a": 3,
+              "fk": 2
+            },
+            {
+              "player": "pawsocklover95",
+              "agent": "Tejo",
+              "k": 17,
+              "d": 14,
+              "a": 5,
+              "fk": 3
+            },
+            {
+              "player": "rep",
+              "agent": "Yoru",
+              "k": 17,
+              "d": 11,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "Sebok6ix",
+              "agent": "KAY/O",
+              "k": 15,
+              "d": 15,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "yourlieinapril",
+              "agent": "Phoenix",
+              "k": 15,
+              "d": 13,
+              "a": 2,
+              "fk": 0
+            },
+            {
+              "player": "right my wrongs",
+              "agent": "Sage",
+              "k": 13,
+              "d": 15,
+              "a": 7,
+              "fk": 1
+            },
+            {
+              "player": "ANX arod",
+              "agent": "Tejo",
+              "k": 12,
+              "d": 15,
+              "a": 4,
+              "fk": 4
+            },
+            {
+              "player": "Sebok6ix YSL",
+              "agent": "Sage",
+              "k": 12,
+              "d": 19,
+              "a": 4,
+              "fk": 2
+            },
+            {
+              "player": "too far too gone",
+              "agent": "Jett",
+              "k": 8,
+              "d": 18,
+              "a": 1,
+              "fk": 1
+            }
+          ],
+          "number": 2
+        }
+      ]
+    },
+    {
+      "team1": "Smoke",
+      "team2": "Unsigned",
+      "date": "2026-12-02 14:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R2",
+      "round_order": 2,
+      "slot": 1,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Lotus",
+          "team1_rounds": 13,
+          "team2_rounds": 10,
+          "stats": [
+            {
+              "player": "Nobody but you",
+              "agent": "Neon",
+              "k": 24,
+              "d": 17,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "vairyu",
+              "agent": "Deadlock",
+              "k": 21,
+              "d": 15,
+              "a": 5,
+              "fk": 3
+            },
+            {
+              "player": "arrival",
+              "agent": "Omen",
+              "k": 18,
+              "d": 11,
+              "a": 9,
+              "fk": 2
+            },
+            {
+              "player": "1600nuggyanthem",
+              "agent": "Cypher",
+              "k": 15,
+              "d": 18,
+              "a": 5,
+              "fk": 2
+            },
+            {
+              "player": "CloveK",
+              "agent": "Viper",
+              "k": 10,
+              "d": 19,
+              "a": 6,
+              "fk": 0
+            },
+            {
+              "player": "catboy elo",
+              "agent": "Clove",
+              "k": 19,
+              "d": 19,
+              "a": 4,
+              "fk": 5
+            },
+            {
+              "player": "emerge",
+              "agent": "Omen",
+              "k": 18,
+              "d": 19,
+              "a": 8,
+              "fk": 2
+            },
+            {
+              "player": "beyond hardstuck",
+              "agent": "Sova",
+              "k": 17,
+              "d": 15,
+              "a": 5,
+              "fk": 2
+            },
+            {
+              "player": "TRICKROOMURSALNA",
+              "agent": "Tejo",
+              "k": 15,
+              "d": 18,
+              "a": 3,
+              "fk": 5
+            },
+            {
+              "player": "needy catboy",
+              "agent": "KAY/O",
+              "k": 11,
+              "d": 17,
+              "a": 5,
+              "fk": 1
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Haven",
+          "team1_rounds": 13,
+          "team2_rounds": 7,
+          "stats": [
+            {
+              "player": "Nobody but you",
+              "agent": "Jett",
+              "k": 21,
+              "d": 12,
+              "a": 1,
+              "fk": 1
+            },
+            {
+              "player": "arrival",
+              "agent": "Omen",
+              "k": 18,
+              "d": 12,
+              "a": 7,
+              "fk": 4
+            },
+            {
+              "player": "CloveK",
+              "agent": "Raze",
+              "k": 18,
+              "d": 19,
+              "a": 3,
+              "fk": 2
+            },
+            {
+              "player": "1600nuggyanthem",
+              "agent": "Cypher",
+              "k": 12,
+              "d": 14,
+              "a": 6,
+              "fk": 2
+            },
+            {
+              "player": "vairyu",
+              "agent": "Sova",
+              "k": 7,
+              "d": 15,
+              "a": 7,
+              "fk": 1
+            },
+            {
+              "player": "catboy elo",
+              "agent": "Jett",
+              "k": 18,
+              "d": 16,
+              "a": 3,
+              "fk": 2
+            },
+            {
+              "player": "needy catboy",
+              "agent": "Gekko",
+              "k": 16,
+              "d": 15,
+              "a": 1,
+              "fk": 2
+            },
+            {
+              "player": "beyond hardstuck",
+              "agent": "Sova",
+              "k": 14,
+              "d": 13,
+              "a": 7,
+              "fk": 1
+            },
+            {
+              "player": "emerge",
+              "agent": "Omen",
+              "k": 12,
+              "d": 17,
+              "a": 4,
+              "fk": 3
+            },
+            {
+              "player": "TRICKROOMURSALNA",
+              "agent": "Tejo",
+              "k": 11,
+              "d": 15,
+              "a": 1,
+              "fk": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team1": "No Defaults",
+      "team2": "Grinds",
+      "date": "2026-12-02 16:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R2",
+      "round_order": 2,
+      "slot": 2,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Lotus",
+          "team1_rounds": 3,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "Luna",
+              "agent": "Iso",
+              "k": 23,
+              "d": 7,
+              "a": 5,
+              "fk": 0
+            },
+            {
+              "player": "malice",
+              "agent": "Jett",
+              "k": 18,
+              "d": 11,
+              "a": 3,
+              "fk": 7
+            },
+            {
+              "player": "aqua",
+              "agent": "Deadlock",
+              "k": 12,
+              "d": 11,
+              "a": 8,
+              "fk": 1
+            },
+            {
+              "player": "it almost worked",
+              "agent": "KAY/O",
+              "k": 11,
+              "d": 9,
+              "a": 5,
+              "fk": 3
+            },
+            {
+              "player": "Done for Me",
+              "agent": "Omen",
+              "k": 9,
+              "d": 10,
+              "a": 10,
+              "fk": 0
+            },
+            {
+              "player": "nvr ending dream",
+              "agent": "KAY/O",
+              "k": 17,
+              "d": 15,
+              "a": 4,
+              "fk": 0
+            },
+            {
+              "player": "Crz",
+              "agent": "Yoru",
+              "k": 11,
+              "d": 15,
+              "a": 1,
+              "fk": 2
+            },
+            {
+              "player": "brndn",
+              "agent": "Sage",
+              "k": 10,
+              "d": 14,
+              "a": 2,
+              "fk": 0
+            },
+            {
+              "player": "UxKxOxN",
+              "agent": "Waylay",
+              "k": 6,
+              "d": 15,
+              "a": 1,
+              "fk": 2
+            },
+            {
+              "player": "Stick",
+              "agent": "Deadlock",
+              "k": 4,
+              "d": 14,
+              "a": 6,
+              "fk": 1
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Corrode",
+          "team1_rounds": 11,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "it almost worked",
+              "agent": "Viper",
+              "k": 25,
+              "d": 19,
+              "a": 4,
+              "fk": 5
+            },
+            {
+              "player": "aqua",
+              "agent": "Deadlock",
+              "k": 19,
+              "d": 14,
+              "a": 8,
+              "fk": 0
+            },
+            {
+              "player": "Luna",
+              "agent": "Sage",
+              "k": 19,
+              "d": 16,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "Done for Me",
+              "agent": "Tejo",
+              "k": 18,
+              "d": 18,
+              "a": 8,
+              "fk": 3
+            },
+            {
+              "player": "malice",
+              "agent": "Waylay",
+              "k": 15,
+              "d": 21,
+              "a": 7,
+              "fk": 4
+            },
+            {
+              "player": "nvr ending dream",
+              "agent": "KAY/O",
+              "k": 25,
+              "d": 16,
+              "a": 4,
+              "fk": 3
+            },
+            {
+              "player": "gyan",
+              "agent": "Sova",
+              "k": 18,
+              "d": 19,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "UxKxOxN",
+              "agent": "Waylay",
+              "k": 17,
+              "d": 23,
+              "a": 5,
+              "fk": 4
+            },
+            {
+              "player": "Stick",
+              "agent": "Omen",
+              "k": 15,
+              "d": 17,
+              "a": 7,
+              "fk": 1
+            },
+            {
+              "player": "Crz",
+              "agent": "Yoru",
+              "k": 13,
+              "d": 21,
+              "a": 5,
+              "fk": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team1": "Pomni Haven",
+      "team2": "XMEN",
+      "date": "2026-12-02 18:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R2",
+      "round_order": 2,
+      "slot": 3,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Haven",
+          "team1_rounds": 13,
+          "team2_rounds": 6,
+          "stats": [
+            {
+              "player": "gilbert",
+              "agent": "Gekko",
+              "k": 23,
+              "d": 14,
+              "a": 4,
+              "fk": 2
+            },
+            {
+              "player": "first love",
+              "agent": "Sage",
+              "k": 20,
+              "d": 16,
+              "a": 8,
+              "fk": 3
+            },
+            {
+              "player": "hedgehoglover95",
+              "agent": "Jett",
+              "k": 17,
+              "d": 14,
+              "a": 8,
+              "fk": 2
+            },
+            {
+              "player": "BR1KKY",
+              "agent": "Iso",
+              "k": 16,
+              "d": 15,
+              "a": 2,
+              "fk": 2
+            },
+            {
+              "player": "op1",
+              "agent": "Sova",
+              "k": 10,
+              "d": 8,
+              "a": 10,
+              "fk": 0
+            },
+            {
+              "player": "yourlieinapril",
+              "agent": "Cypher",
+              "k": 18,
+              "d": 15,
+              "a": 4,
+              "fk": 0
+            },
+            {
+              "player": "robezy",
+              "agent": "Sage",
+              "k": 15,
+              "d": 18,
+              "a": 5,
+              "fk": 0
+            },
+            {
+              "player": "rep",
+              "agent": "Phoenix",
+              "k": 13,
+              "d": 17,
+              "a": 9,
+              "fk": 2
+            },
+            {
+              "player": "solrrz",
+              "agent": "Jett",
+              "k": 12,
+              "d": 18,
+              "a": 5,
+              "fk": 4
+            },
+            {
+              "player": "aku no hana",
+              "agent": "Sova",
+              "k": 9,
+              "d": 18,
+              "a": 3,
+              "fk": 4
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Abyss",
+          "team1_rounds": 13,
+          "team2_rounds": 2,
+          "stats": [
+            {
+              "player": "hedgehoglover95",
+              "agent": "Jett",
+              "k": 20,
+              "d": 11,
+              "a": 4,
+              "fk": 4
+            },
+            {
+              "player": "first love",
+              "agent": "Yoru",
+              "k": 17,
+              "d": 5,
+              "a": 3,
+              "fk": 2
+            },
+            {
+              "player": "gilbert",
+              "agent": "Omen",
+              "k": 13,
+              "d": 7,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "BR1KKY",
+              "agent": "Sage",
+              "k": 11,
+              "d": 13,
+              "a": 2,
+              "fk": 2
+            },
+            {
+              "player": "op1",
+              "agent": "Sova",
+              "k": 9,
+              "d": 7,
+              "a": 5,
+              "fk": 0
+            },
+            {
+              "player": "aku no hana",
+              "agent": "Sova",
+              "k": 11,
+              "d": 14,
+              "a": 0,
+              "fk": 2
+            },
+            {
+              "player": "yourlieinapril",
+              "agent": "Reyna",
+              "k": 8,
+              "d": 13,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "rep",
+              "agent": "Omen",
+              "k": 8,
+              "d": 15,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "solrrz",
+              "agent": "Jett",
+              "k": 8,
+              "d": 13,
+              "a": 1,
+              "fk": 1
+            },
+            {
+              "player": "robezy",
+              "agent": "Sage",
+              "k": 8,
+              "d": 15,
+              "a": 0,
+              "fk": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team1": "Johans Puppy Boys",
+      "team2": "Silver Surfers",
+      "date": "2026-12-03 19:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R2",
+      "round_order": 2,
+      "slot": 4,
+      "status": "upcoming"
+    },
+    {
+      "team1": "Smoke",
+      "team2": "Grinds",
+      "date": "2026-12-04 19:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R3",
+      "round_order": 3,
+      "slot": 1,
+      "status": "upcoming"
+    },
+    {
+      "team1": "XMEN",
+      "team2": "Misfits",
+      "date": "2026-12-03 20:00",
+      "bracket": "Play-Ins",
+      "side": "lower",
+      "round_label": "Second Chance R2",
+      "round_order": 2,
+      "slot": 2,
+      "status": "upcoming"
+    },
+    {
+      "team1": "No Defaults",
+      "team2": "Nightfall",
+      "date": "2026-12-03 21:00",
+      "bracket": "Play-Ins",
+      "side": "lower",
+      "round_label": "Second Chance R2",
+      "round_order": 2,
+      "slot": 3,
+      "status": "upcoming"
+    },
+    {
+      "team1": "Unsigned",
+      "team2": "Texas Chilli Bowls",
+      "date": "2026-12-03 22:00",
+      "bracket": "Play-Ins",
+      "side": "lower",
+      "round_label": "Second Chance R2",
+      "round_order": 2,
+      "slot": 4,
+      "status": "upcoming"
+    },
+    {
+      "team1": "Unsigned",
+      "team2": "Upset",
+      "date": "2026-12-01 18:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R1",
+      "round_order": 1,
+      "slot": 1,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Summit",
+          "team1_rounds": 13,
+          "team2_rounds": 5,
+          "stats": [
+            {
+              "player": "catboy elo",
+              "agent": "Clove",
+              "k": 23,
+              "d": 10,
+              "a": 1,
+              "fk": 4
+            },
+            {
+              "player": "emerge",
+              "agent": "Sage",
+              "k": 18,
+              "d": 16,
+              "a": 7,
+              "fk": 0
+            },
+            {
+              "player": "Super evil Dom",
+              "agent": "Gekko",
+              "k": 17,
+              "d": 9,
+              "a": 0,
+              "fk": 4
+            },
+            {
+              "player": "TRICKROOMURSALNA",
+              "agent": "Tejo",
+              "k": 16,
+              "d": 8,
+              "a": 2,
+              "fk": 5
+            },
+            {
+              "player": "beyond hardstuck",
+              "agent": "Sova",
+              "k": 3,
+              "d": 9,
+              "a": 9,
+              "fk": 0
+            },
+            {
+              "player": "honestly nvrmind",
+              "agent": "Cypher",
+              "k": 16,
+              "d": 16,
+              "a": 1,
+              "fk": 5
+            },
+            {
+              "player": "coldestdraconic",
+              "agent": "Omen",
+              "k": 12,
+              "d": 13,
+              "a": 2,
+              "fk": 0
+            },
+            {
+              "player": "i wonder",
+              "agent": "Deadlock",
+              "k": 9,
+              "d": 15,
+              "a": 2,
+              "fk": 0
+            },
+            {
+              "player": "ANX Rintaro",
+              "agent": "Clove",
+              "k": 8,
+              "d": 16,
+              "a": 1,
+              "fk": 0
+            },
+            {
+              "player": "u are dangerous",
+              "agent": "Yoru",
+              "k": 6,
+              "d": 17,
+              "a": 7,
+              "fk": 0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Haven",
+          "team1_rounds": 13,
+          "team2_rounds": 9,
+          "stats": [
+            {
+              "player": "catboy elo",
+              "agent": "Jett",
+              "k": 25,
+              "d": 15,
+              "a": 2,
+              "fk": 4
+            },
+            {
+              "player": "Super evil Dom",
+              "agent": "Gekko",
+              "k": 17,
+              "d": 13,
+              "a": 2,
+              "fk": 0
+            },
+            {
+              "player": "emerge",
+              "agent": "Yoru",
+              "k": 16,
+              "d": 16,
+              "a": 7,
+              "fk": 2
+            },
+            {
+              "player": "beyond hardstuck",
+              "agent": "Sova",
+              "k": 16,
+              "d": 13,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "TRICKROOMURSALNA",
+              "agent": "Tejo",
+              "k": 14,
+              "d": 16,
+              "a": 3,
+              "fk": 2
+            },
+            {
+              "player": "honestly nvrmind",
+              "agent": "Phoenix",
+              "k": 18,
+              "d": 18,
+              "a": 2,
+              "fk": 6
+            },
+            {
+              "player": "coldestdraconic",
+              "agent": "Yoru",
+              "k": 17,
+              "d": 15,
+              "a": 2,
+              "fk": 4
+            },
+            {
+              "player": "i wonder",
+              "agent": "Reyna",
+              "k": 15,
+              "d": 20,
+              "a": 9,
+              "fk": 1
+            },
+            {
+              "player": "ANX Rintaro",
+              "agent": "Sage",
+              "k": 15,
+              "d": 17,
+              "a": 7,
+              "fk": 2
+            },
+            {
+              "player": "u are dangerous",
+              "agent": "Sova",
+              "k": 8,
+              "d": 18,
+              "a": 5,
+              "fk": 0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "map": "Abyss",
+          "team1_rounds": 11,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "catboy elo",
+              "agent": "Clove",
+              "k": 31,
+              "d": 18,
+              "a": 3
+            },
+            {
+              "player": "beyond hardstuck",
+              "agent": "Omen",
+              "k": 19,
+              "d": 18,
+              "a": 11,
+              "fk": 0
+            },
+            {
+              "player": "TRICKROOMURSALNA",
+              "agent": "Phoenix",
+              "k": 17,
+              "d": 18,
+              "a": 17,
+              "fk": 0
+            },
+            {
+              "player": "Super evil Dom",
+              "agent": "Omen",
+              "k": 14,
+              "d": 19,
+              "a": 13,
+              "fk": 1
+            },
+            {
+              "player": "Griselda Ghost",
+              "agent": "Sova",
+              "k": 7,
+              "d": 18,
+              "a": 4,
+              "fk": 0
+            },
+            {
+              "player": "honestly nvrmind",
+              "agent": "Phoenix",
+              "k": 26,
+              "d": 16,
+              "a": 7,
+              "fk": 4
+            },
+            {
+              "player": "u are dangerous",
+              "agent": "Jett",
+              "k": 25,
+              "d": 20,
+              "a": 4,
+              "fk": 7
+            },
+            {
+              "player": "ANX Rintaro",
+              "agent": "Sage",
+              "k": 18,
+              "d": 22,
+              "a": 14,
+              "fk": 2
+            },
+            {
+              "player": "i wonder",
+              "agent": "Sova",
+              "k": 15,
+              "d": 14,
+              "a": 7,
+              "fk": 1
+            },
+            {
+              "player": "coldestdraconic",
+              "agent": "Omen",
+              "k": 7,
+              "d": 17,
+              "a": 4,
+              "fk": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team1": "Texas Chilli Bowls",
+      "team2": "Johans Puppy Boys",
+      "date": "2026-12-01 20:00",
+      "bracket": "Play-Ins",
+      "side": "upper",
+      "round_label": "Main Bracket R1",
+      "round_order": 1,
+      "slot": 5,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Corrode",
+          "team1_rounds": 13,
+          "team2_rounds": 15,
+          "stats": [
+            {
+              "player": "R0yal",
+              "agent": "Omen",
+              "k": 33,
+              "d": 20,
+              "a": 14,
+              "fk": 2
+            },
+            {
+              "player": "Compi",
+              "agent": "Raze",
+              "k": 20,
+              "d": 26,
+              "a": 4,
+              "fk": 6
+            },
+            {
+              "player": "nico",
+              "agent": "Sage",
+              "k": 19,
+              "d": 20,
+              "a": 11,
+              "fk": 0
+            },
+            {
+              "player": "3 bands",
+              "agent": "Omen",
+              "k": 18,
+              "d": 19,
+              "a": 5,
+              "fk": 4
+            },
+            {
+              "player": "tailwind",
+              "agent": "Jett",
+              "k": 17,
+              "d": 23,
+              "a": 7,
+              "fk": 3
+            },
+            {
+              "player": "Kuro",
+              "agent": "Omen",
+              "k": 29,
+              "d": 19,
+              "a": 4,
+              "fk": 1
+            },
+            {
+              "player": "Rush",
+              "agent": "Clove",
+              "k": 23,
+              "d": 21,
+              "a": 2,
+              "fk": 4
+            },
+            {
+              "player": "mandrr",
+              "agent": "Sova",
+              "k": 22,
+              "d": 25,
+              "a": 3,
+              "fk": 3
+            },
+            {
+              "player": "JpYuto",
+              "agent": "Omen",
+              "k": 18,
+              "d": 20,
+              "a": 11,
+              "fk": 2
+            },
+            {
+              "player": "Johan",
+              "agent": "Waylay",
+              "k": 16,
+              "d": 22,
+              "a": 4,
+              "fk": 3
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Sunset",
+          "team1_rounds": 10,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "3 bands",
+              "agent": "Jett",
+              "k": 26,
+              "d": 18,
+              "a": 4,
+              "fk": 5
+            },
+            {
+              "player": "R0yal",
+              "agent": "Omen",
+              "k": 17,
+              "d": 17,
+              "a": 9,
+              "fk": 1
+            },
+            {
+              "player": "nico",
+              "agent": "Sage",
+              "k": 16,
+              "d": 15,
+              "a": 5,
+              "fk": 0
+            },
+            {
+              "player": "Compi",
+              "agent": "Raze",
+              "k": 14,
+              "d": 21,
+              "a": 5,
+              "fk": 5
+            },
+            {
+              "player": "twitch ehnoy",
+              "agent": "Sova",
+              "k": 13,
+              "d": 20,
+              "a": 10,
+              "fk": 2
+            },
+            {
+              "player": "Kuro",
+              "agent": "Sage",
+              "k": 21,
+              "d": 15,
+              "a": 7,
+              "fk": 0
+            },
+            {
+              "player": "Johan",
+              "agent": "Omen",
+              "k": 21,
+              "d": 14,
+              "a": 5,
+              "fk": 1
+            },
+            {
+              "player": "mandrr",
+              "agent": "Sova",
+              "k": 20,
+              "d": 19,
+              "a": 6,
+              "fk": 2
+            },
+            {
+              "player": "Prodigy",
+              "agent": "Omen",
+              "k": 18,
+              "d": 18,
+              "a": 9,
+              "fk": 5
+            },
+            {
+              "player": "JpYuto",
+              "agent": "Waylay",
+              "k": 11,
+              "d": 20,
+              "a": 4,
+              "fk": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team1": "Frag or Die",
+      "team2": "Misfits",
+      "date": "2026-12-02 12:00",
+      "bracket": "Play-Ins",
+      "side": "lower",
+      "round_label": "Second Chance R1",
+      "round_order": 1,
+      "slot": 1,
+      "maps": [
+        {
+          "number": 1,
+          "map": "Lotus",
+          "team1_rounds": 3,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "meetupc",
+              "agent": "Omen",
+              "k": 13,
+              "d": 14,
+              "a": 6,
+              "fk": 0
+            },
+            {
+              "player": "skeezy",
+              "agent": "Sage",
+              "k": 12,
+              "d": 13,
+              "a": 2,
+              "fk": 2
+            },
+            {
+              "player": "dutch",
+              "agent": "Jett",
+              "k": 11,
+              "d": 16,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "Ejames0705",
+              "agent": "Sage",
+              "k": 9,
+              "d": 16,
+              "a": 3,
+              "fk": 0
+            },
+            {
+              "player": "Chöso εïз",
+              "agent": "Reyna",
+              "k": 3,
+              "d": 16,
+              "a": 3,
+              "fk": 0
+            },
+            {
+              "player": "jakob (Misfits sub)",
+              "agent": "Yoru",
+              "k": 21,
+              "d": 12,
+              "a": 0,
+              "fk": 4
+            },
+            {
+              "player": "atl",
+              "agent": "Waylay",
+              "k": 18,
+              "d": 10,
+              "a": 3,
+              "fk": 5
+            },
+            {
+              "player": "no contempt",
+              "agent": "Sage",
+              "k": 17,
+              "d": 8,
+              "a": 7,
+              "fk": 0
+            },
+            {
+              "player": "Aspect",
+              "agent": "Tejo",
+              "k": 16,
+              "d": 11,
+              "a": 3,
+              "fk": 4
+            },
+            {
+              "player": "persist",
+              "agent": "Omen",
+              "k": 3,
+              "d": 7,
+              "a": 3,
+              "fk": 0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "map": "Corrode",
+          "team1_rounds": 8,
+          "team2_rounds": 13,
+          "stats": [
+            {
+              "player": "Ejames0705",
+              "agent": "Sage",
+              "k": 19,
+              "d": 20,
+              "a": 7,
+              "fk": 0
+            },
+            {
+              "player": "skeezy",
+              "agent": "Omen",
+              "k": 19,
+              "d": 15,
+              "a": 3,
+              "fk": 1
+            },
+            {
+              "player": "dutch",
+              "agent": "Jett",
+              "k": 16,
+              "d": 17,
+              "a": 6,
+              "fk": 3
+            },
+            {
+              "player": "Chöso εïз",
+              "agent": "Reyna",
+              "k": 8,
+              "d": 19,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "meetupc",
+              "agent": "Omen",
+              "k": 6,
+              "d": 19,
+              "a": 2,
+              "fk": 1
+            },
+            {
+              "player": "no contempt",
+              "agent": "Sage",
+              "k": 28,
+              "d": 14,
+              "a": 8,
+              "fk": 2
+            },
+            {
+              "player": "jakob (Misfits sub)",
+              "agent": "Yoru",
+              "k": 21,
+              "d": 18,
+              "a": 5,
+              "fk": 4
+            },
+            {
+              "player": "Aspect",
+              "agent": "Tejo",
+              "k": 18,
+              "d": 11,
+              "a": 0,
+              "fk": 1
+            },
+            {
+              "player": "atl",
+              "agent": "Waylay",
+              "k": 12,
+              "d": 17,
+              "a": 6,
+              "fk": 5
+            },
+            {
+              "player": "persist",
+              "agent": "Omen",
+              "k": 11,
+              "d": 9,
+              "a": 9,
+              "fk": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

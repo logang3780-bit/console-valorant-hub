@@ -272,11 +272,14 @@ a.chip:hover { color: var(--accent); }
   font-weight: 700;
 }
 
-.bracket-scroll { overflow-x: auto; padding-bottom: 0.5rem; }
-.bracket-rounds { display: flex; gap: 1.25rem; min-width: min-content; }
+.bracket-scroll { overflow-x: auto; padding-bottom: 0.75rem; }
+.bracket-canvas { position: relative; }
+.bracket-lines { position: absolute; left: 0; top: 0; pointer-events: none; }
+.bracket-lines path { fill: none; stroke: #34495c; stroke-width: 2; }
 
-.bracket-round { display: flex; flex-direction: column; min-width: 14rem; flex: 1; }
 .round-label {
+  position: absolute;
+  top: 0;
   height: 1.75rem;
   display: flex;
   align-items: center;
@@ -287,56 +290,22 @@ a.chip:hover { color: var(--accent); }
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.round-matches { flex: 1; display: flex; flex-direction: column; }
-
-/* Each match gets an equal slice of the column, so later rounds sit between their feeder matches */
-.bslot { flex: 1; position: relative; display: flex; align-items: center; padding: 0.3rem 0; }
 
 .bm {
-  position: relative;
-  display: block;
-  width: 100%;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--panel);
   border-radius: 6px;
-  padding: 0.4rem 0.75rem;
+  padding: 0.3rem 0.75rem;
   border-left: 3px solid transparent;
 }
-.bm:hover { border-left-color: var(--accent); }
-.bm-team { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.2rem 0; color: var(--muted); }
+.bm:hover { border-left-color: var(--accent); background: #243342; }
+.bm-team { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.15rem 0; color: var(--muted); }
 .bm-team.winner { color: var(--text); font-weight: 700; }
 .bm-score { font-weight: 700; }
-.bm-meta { color: var(--muted); font-size: 0.7rem; border-top: 1px solid #263544; margin-top: 0.25rem; padding-top: 0.25rem; }
-
-/* Connector lines.
-   out-pair:     two matches feed one in the next round (stub out, a vertical join, stub in)
-   out-straight: one match feeds one (stub out, stub in) */
-.out-pair .bslot::after,
-.out-straight .bslot::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -0.625rem;
-  width: 0.625rem;
-  border-top: 2px solid #2f4153;
-}
-.out-pair .bslot::before {
-  content: "";
-  position: absolute;
-  right: -0.625rem;
-  width: 0;
-  border-right: 2px solid #2f4153;
-}
-.out-pair .bslot:nth-child(odd)::before { top: 50%; bottom: 0; }
-.out-pair .bslot:nth-child(even)::before { top: 0; height: 50%; }
-
-.has-in .bm::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: calc(-0.625rem - 3px);
-  width: calc(0.625rem + 3px);
-  border-top: 2px solid #2f4153;
-}
+.bm-meta { color: var(--muted); font-size: 0.7rem; border-top: 1px solid #263544; margin-top: 0.2rem; padding-top: 0.2rem; }
 
 /* ---- agent pages ---- */
 .agent-header { display: flex; align-items: center; gap: 1rem; }

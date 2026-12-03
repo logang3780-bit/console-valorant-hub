@@ -70,28 +70,27 @@
         {% for block in b.blocks %}
           {% if block.name %}<h3 class="block-title">{{ block.name }}</h3>{% endif %}
           <div class="bracket-scroll">
-            <div class="bracket-rounds">
-              {% for round in block.rounds %}
-                <div class="bracket-round out-{{ round.out }}{% if round.has_in %} has-in{% endif %}">
-                  <div class="round-label">{{ round.label }}</div>
-                  <div class="round-matches">
-                    {% for m in round.matches %}
-                      <div class="bslot">
-                        <a class="bm" href="{% url 'league:match_detail' m.pk %}">
-                          <div class="bm-team{% if m.status == 'finished' and m.team1_score > m.team2_score %} winner{% endif %}">
-                            <span>{% if m.seed1 %}<span class="seed">{{ m.seed1 }}</span>{% endif %}{{ m.team1.name }}</span>
-                            <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team1_score }}{% endif %}</span>
-                          </div>
-                          <div class="bm-team{% if m.status == 'finished' and m.team2_score > m.team1_score %} winner{% endif %}">
-                            <span>{% if m.seed2 %}<span class="seed">{{ m.seed2 }}</span>{% endif %}{{ m.team2.name }}</span>
-                            <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team2_score }}{% endif %}</span>
-                          </div>
-                          <div class="bm-meta">{{ m.date|date:"M j, g:i A" }}</div>
-                        </a>
-                      </div>
-                    {% endfor %}
+            <div class="bracket-canvas" style="width: {{ block.width }}px; height: {{ block.height }}px;">
+              <svg class="bracket-lines" width="{{ block.width }}" height="{{ block.height }}" aria-hidden="true">
+                {% for d in block.paths %}<path d="{{ d }}"/>{% endfor %}
+              </svg>
+              {% for c in block.columns %}
+                <div class="round-label" style="left: {{ c.x }}px; width: {{ block.box_w }}px;">{{ c.label }}</div>
+              {% endfor %}
+              {% for box in block.boxes %}
+                {% with m=box.m %}
+                <a class="bm" href="{% url 'league:match_detail' m.pk %}" style="left: {{ box.x }}px; top: {{ box.y }}px; width: {{ block.box_w }}px; height: {{ box.h }}px;">
+                  <div class="bm-team{% if m.status == 'finished' and m.team1_score > m.team2_score %} winner{% endif %}">
+                    <span>{% if m.seed1 %}<span class="seed">{{ m.seed1 }}</span>{% endif %}{{ m.team1.name }}</span>
+                    <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team1_score }}{% endif %}</span>
                   </div>
-                </div>
+                  <div class="bm-team{% if m.status == 'finished' and m.team2_score > m.team1_score %} winner{% endif %}">
+                    <span>{% if m.seed2 %}<span class="seed">{{ m.seed2 }}</span>{% endif %}{{ m.team2.name }}</span>
+                    <span class="bm-score">{% if m.status == "upcoming" %}–{% else %}{{ m.team2_score }}{% endif %}</span>
+                  </div>
+                  <div class="bm-meta">{{ m.date|date:"M j, g:i A" }}</div>
+                </a>
+                {% endwith %}
               {% endfor %}
             </div>
           </div>

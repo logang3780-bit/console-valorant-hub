@@ -52,13 +52,22 @@ SIDE_ORDER = ["", "upper", "lower", "grand"]
 SIDE_NAMES = {"": "", "upper": "Upper bracket", "lower": "Lower bracket", "grand": "Grand final"}
 
 
+# Bracket drawing sizes, in pixels
+BOX_W = 230       # width of a match box
+BOX_GAP = 56      # horizontal space between columns (the connector lines go here)
+ROW_H = 98        # vertical space one match takes up
+HEAD_H = 34       # room for the round label on top
+
+
 def build_blocks(matches):
     """
-    Group a bracket's matches by side (upper / lower / grand), then by round.
-    Each round also says how to draw its connector lines:
-      "pair"     the next round has half as many matches (two matches feed one)
-      "straight" the next round has the same number of matches (one feeds one)
-      ""         no lines
+    Lay a bracket out for drawing, one block per side (upper / lower / grand).
+
+    Each round is a column. A match is placed next to the match(es) its teams came
+    from (found by following the teams through the earlier rounds on the same side),
+    so later rounds sit between their feeder matches. Matches with no feeder
+    (first round, or a team that had a bye) are stacked in order. Lines join each
+    feeder to the match it leads into.
     """
     by_side = {}
     for m in matches:
@@ -66,26 +75,64 @@ def build_blocks(matches):
 
     blocks = []
     for side in sorted(by_side, key=lambda s: SIDE_ORDER.index(s) if s in SIDE_ORDER else 99):
-        rounds = {}
-        for m in sorted(by_side[side], key=lambda m: (m.slot, m.date, m.id)):
-            r = rounds.setdefault(m.round_order, {"label": m.round_label, "matches": []})
-            if not r["label"] and m.round_label:
-                r["label"] = m.round_label
-            r["matches"].append(m)
-        ordered = [rounds[k] for k in sorted(rounds)]
+        side_matches = sorted(by_side[side], key=lambda m: (m.round_order, m.slot, m.date, m.id))
+        orders = sorted({m.round_order for m in side_matches})
+        col_of = {o: i for i, o in enumerate(orders)}
 
-        for i, r in enumerate(ordered):
-            nxt = ordered[i + 1] if i + 1 < len(ordered) else None
-            n = len(r["matches"])
-            nn = len(nxt["matches"]) if nxt else 0
-            if nxt and nn * 2 == n:
-                r["out"] = "pair"
-            elif nxt and nn == n:
-                r["out"] = "straight"
-            else:
-                r["out"] = ""
-            r["has_in"] = i > 0 and ordered[i - 1]["out"] != ""
-        blocks.append({"name": SIDE_NAMES.get(side, side), "rounds": ordered})
+        # who feeds whom: for each team, the most recent earlier match it played on this side
+        feeders = {}
+        for m in side_matches:
+            found = []
+            for team_id in (m.team1_id, m.team2_id):
+                earlier = [e for e in side_matches
+                           if e.round_order < m.round_order and team_id in (e.team1_id, e.team2_id)]
+                if earlier:
+                    f = max(earlier, key=lambda e: (e.round_order, e.slot, e.id))
+                    if f not in found:
+                        found.append(f)
+            feeders[m.id] = found
+
+        # vertical position (in match-heights) for each match, column by column
+        pos = {}
+        for o in orders:
+            prev = None
+            for m in [x for x in side_matches if x.round_order == o]:
+                if feeders[m.id]:
+                    p = sum(pos[f.id] for f in feeders[m.id]) / len(feeders[m.id])
+                else:
+                    p = 0 if prev is None else prev + 1
+                if prev is not None and p < prev + 1:
+                    p = prev + 1          # never overlap the match above
+                pos[m.id] = p
+                prev = p
+
+        labels = {}
+        for m in side_matches:
+            if m.round_label and not labels.get(m.round_order):
+                labels[m.round_order] = m.round_label
+
+        boxes, paths = [], []
+        for m in side_matches:
+            x = col_of[m.round_order] * (BOX_W + BOX_GAP)
+            y = HEAD_H + pos[m.id] * ROW_H
+            boxes.append({"m": m, "x": x, "y": round(y), "h": ROW_H - 18})
+            for f in feeders[m.id]:
+                fx = col_of[f.round_order] * (BOX_W + BOX_GAP) + BOX_W
+                fy = HEAD_H + pos[f.id] * ROW_H + (ROW_H - 18) / 2
+                my = y + (ROW_H - 18) / 2
+                mid = x - BOX_GAP / 2
+                paths.append(f"M{fx:.0f} {fy:.0f} H{mid:.0f} V{my:.0f} H{x:.0f}")
+
+        columns = [{"label": labels.get(o, ""), "x": col_of[o] * (BOX_W + BOX_GAP)} for o in orders]
+        blocks.append({
+            "name": SIDE_NAMES.get(side, side),
+            "width": len(orders) * (BOX_W + BOX_GAP) - BOX_GAP,
+            "height": round(HEAD_H + (max(pos.values()) + 1) * ROW_H),
+            "box_w": BOX_W,
+            "columns": columns,
+            "boxes": boxes,
+            "paths": paths,
+        })
     return blocks
 
 
